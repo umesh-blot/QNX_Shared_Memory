@@ -15,8 +15,6 @@ void *state_1(void *arg)
 
 	while (1)
 	{
-		// Lock mutex before waiting
-		pthread_mutex_lock(&data->mutex);
 
 		// Wait for state change or timer signal
 		if (data->state != 1)
@@ -31,8 +29,6 @@ void *state_1(void *arg)
 			data->state = 0;
 			pthread_cond_broadcast(&data->cond);
 		}
-
-		pthread_mutex_unlock(&data->mutex);
 	}
 
 	return (NULL);

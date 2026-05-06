@@ -2,15 +2,6 @@
 
 WDG_DATA *data;
 
-// Signal handlers for timers
-void timer_handler_0(int sig) {
-	// Handler for SW_WDG timer - interrupts pthread_cond_wait
-}
-
-void timer_handler_1(int sig) {
-	// Handler for SW_Producer timer - interrupts pthread_cond_wait
-}
-
 void *state_0(void *arg)
 {
 	// Bind this thread to core 0
