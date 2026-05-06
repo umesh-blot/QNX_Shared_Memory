@@ -2,10 +2,6 @@
 
 WDG_DATA *data;
 
-// Signal handlers for timers
-void producer_timer_handler(int sig) {
-	// Handler for SW_Producer timer - interrupts pthread_cond_wait
-}
 
 void *state_1(void *arg)
 {
@@ -16,30 +12,6 @@ void *state_1(void *arg)
 		return NULL;
 	}
 	printf("SW_Producer: Thread bound to core 2\n");
-
-	timer_t timer_id;
-	struct sigevent event;
-	struct itimerspec timer_spec;
-
-	// Set up signal handlers
-	signal(SIGUSR2, producer_timer_handler);
-
-	// Set up timer to send signals every 200ms
-	memset(&event, 0, sizeof(event));
-	event.sigev_notify = SIGEV_SIGNAL;
-	event.sigev_signo = SIGUSR2;
-	event.sigev_value.sival_int = 1;
-
-	if (timer_create(CLOCK_REALTIME, &event, &timer_id) == -1) {
-		perror("SW_Producer: timer_create");
-		return NULL;
-	}
-
-	// Start timer: 200ms repeating
-	timer_spec.it_value.tv_sec = 0;
-	timer_spec.it_value.tv_nsec = 200000000;  // 200ms
-	timer_spec.it_interval.tv_sec = 0;
-	timer_spec.it_interval.tv_nsec = 200000000;  // 200ms
 
 	if (timer_settime(timer_id, 0, &timer_spec, NULL) == -1) {
 		perror("SW_Producer: timer_settime");

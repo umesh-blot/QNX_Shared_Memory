@@ -21,41 +21,8 @@ void *state_0(void *arg)
 	}
 	printf("SW_WDG: Thread bound to core 0\n");
 
-	timer_t timer_id;
-	struct sigevent event;
-	struct itimerspec timer_spec;
-
-	// Set up signal handlers
-	signal(SIGUSR1, timer_handler_0);
-
-	// Set up timer to send signals every 100ms
-	memset(&event, 0, sizeof(event));
-	event.sigev_notify = SIGEV_SIGNAL;
-	event.sigev_signo = SIGUSR1;
-	event.sigev_value.sival_int = 0;
-
-	if (timer_create(CLOCK_REALTIME, &event, &timer_id) == -1) {
-		perror("SW_WDG: timer_create");
-		return NULL;
-	}
-
-	// Start timer: 100ms repeating
-	timer_spec.it_value.tv_sec = 0;
-	timer_spec.it_value.tv_nsec = 100000000;  // 100ms
-	timer_spec.it_interval.tv_sec = 0;
-	timer_spec.it_interval.tv_nsec = 100000000;  // 100ms
-
-	if (timer_settime(timer_id, 0, &timer_spec, NULL) == -1) {
-		perror("SW_WDG: timer_settime");
-		return NULL;
-	}
-
-	printf("SW_WDG: Timer started (100ms interval)\n");
-
 	while (1)
 	{
-		// Lock mutex before waiting
-		pthread_mutex_lock(&data->mutex);
 
 		// Wait for state change or timer signal
 		if (data->state != 0)
@@ -70,11 +37,7 @@ void *state_0(void *arg)
 			data->state = 1;
 			pthread_cond_broadcast(&data->cond);
 		}
-
-		pthread_mutex_unlock(&data->mutex);
 	}
-
-	timer_delete(timer_id);
 	return (NULL);
 }
 
