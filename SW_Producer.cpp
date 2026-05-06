@@ -13,13 +13,6 @@ void *state_1(void *arg)
 	}
 	printf("SW_Producer: Thread bound to core 2\n");
 
-	if (timer_settime(timer_id, 0, &timer_spec, NULL) == -1) {
-		perror("SW_Producer: timer_settime");
-		return NULL;
-	}
-
-	printf("SW_Producer: Timer started (200ms interval)\n");
-
 	while (1)
 	{
 		// Lock mutex before waiting
@@ -42,7 +35,6 @@ void *state_1(void *arg)
 		pthread_mutex_unlock(&data->mutex);
 	}
 
-	timer_delete(timer_id);
 	return (NULL);
 }
 
