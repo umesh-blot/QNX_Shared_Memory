@@ -24,8 +24,14 @@ set CFLAGS=-I D:\Prj\Weather\common\system\gpio
 set CXXFLAGS=-I D:\Prj\Weather\common\system\gpio
 
 REM Run make with QNX environment
-make %*
+REM -e ensures environment variables (CFLAGS/CXXFLAGS) are used by make
+make -e %*
 
-scp -o MACs=hmac-sha2-512 build\aarch64le-debug\SW_Producer build\aarch64le-debug\SW_WDG  root@169.254.149.71:/data/home/root
+if %errorlevel% equ 0 (
+    echo Build successful. Deploying to target...
+    scp -o MACs=hmac-sha2-512 build\aarch64le-debug\SW_Producer build\aarch64le-debug\SW_WDG root@169.254.149.71:/data/home/root
+) else (
+    echo Build failed. Skipping deployment.
+)
 
 endlocal
